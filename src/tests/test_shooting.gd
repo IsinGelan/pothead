@@ -41,7 +41,14 @@ func test_projectile_spawns_at_player_position() -> void:
 
 func test_projectile_flies_towards_aim_direction() -> void:
 	player.position = Vector2.ZERO
-	player.set_global_mouse_position(Vector2(100, 0))
+	
+	#
+	var canvas_transform = player.get_viewport().get_canvas_transform()
+	var player_screen_pos = canvas_transform * player.global_position
+	var aim_target_screen = player_screen_pos + Vector2(100, 0)
+
+	player.get_viewport().warp_mouse(aim_target_screen)
+	#
 	
 	projectiles_scene.shoot(player)
 
