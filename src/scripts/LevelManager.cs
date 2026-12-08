@@ -82,7 +82,6 @@ public partial class LevelManager : Node
 
 		// Assuming Hud is your own C# class with Die().
 		levelHud.Die(playerLives);
-		GD.Print(deathTimer);
 
 		deathTimer.Start();
 	}
@@ -92,7 +91,7 @@ public partial class LevelManager : Node
 /// </summary>
 	private void OnDeathTimerTimeout()
 	{
-		GD.Print("snfb");
+
 		// Falscher Funktionsname
 		PlayerRespawn();
 	}

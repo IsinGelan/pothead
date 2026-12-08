@@ -42,7 +42,7 @@ public partial class HeartsBar : Node2D
 		if (livesLeft == 0)
 		{
 			heart1.Fade();
-			GD.Print(Defeat!!!!!);
+			GD.Print("Defeat!!!!!");
 		}
 	}
 }
