@@ -6,11 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://dj682x52fajfw" path="res://src/scenes/world_border.tscn" id="3_35b68"]
 [ext_resource type="PackedScene" uid="uid://ddabe1wgvcxng" path="res://src/scenes/color_platform.tscn" id="4_bjp2j"]
 [ext_resource type="PackedScene" uid="uid://bupfejwadh1re" path="res://src/scenes/generic_damage_source.tscn" id="5_xfb1q"]
-[ext_resource type="Script" uid="uid://ddhvqfrf7vyda" path="res://src/scripts/crosshair.gd" id="7_kmmq7"]
+[ext_resource type="Script" uid="uid://d1njrpb6hg70f" path="res://src/scripts/Crosshair.cs" id="8_7p51u"]
 [ext_resource type="Script" uid="uid://bo8xh8y7xvyba" path="res://src/scripts/Projectiles.cs" id="8_a4kgg"]
 [ext_resource type="Script" uid="uid://ch041ej3vxhw3" path="res://src/scripts/Hud.cs" id="9_7p51u"]
 [ext_resource type="PackedScene" uid="uid://ib2xmk04ha2m" path="res://src/scenes/health_pipe.tscn" id="9_pqomo"]
 [ext_resource type="PackedScene" uid="uid://471ag3w2oeiq" path="res://src/scenes/hearts_bar.tscn" id="10_a4kgg"]
+[ext_resource type="PackedScene" uid="uid://ciwudfiscgat3" path="res://src/scenes/weapons/nut_thrower.tscn" id="12_7p51u"]
 
 [node name="Level" type="Node2D" unique_id=469839150]
 
@@ -61,6 +62,9 @@ position = Vector2(47, 499)
 [node name="Player" parent="." unique_id=1101448845 instance=ExtResource("1_ax7b2")]
 position = Vector2(471, 522)
 
+[node name="NutThrower" parent="Player" unique_id=1467840639 instance=ExtResource("12_7p51u")]
+position = Vector2(27, 20)
+
 [node name="GenericDamageSource" parent="." unique_id=2058733350 instance=ExtResource("5_xfb1q")]
 position = Vector2(601, 595)
 
@@ -74,7 +78,7 @@ position = Vector2(520, 85)
 position = Vector2(228, 271)
 
 [node name="Crosshair" type="Node" parent="." unique_id=842500883]
-script = ExtResource("7_kmmq7")
+script = ExtResource("8_7p51u")
 
 [node name="Projectiles" type="Node" parent="." unique_id=181400810]
 unique_name_in_owner = true

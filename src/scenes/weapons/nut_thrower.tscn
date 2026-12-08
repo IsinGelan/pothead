@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ciwudfiscgat3"]
+
+[ext_resource type="Script" uid="uid://dyxtgacjjkwmq" path="res://src/scripts/weapons/NutThrower.cs" id="1_iamrx"]
+[ext_resource type="Texture2D" uid="uid://dwewv7wgvl84" path="res://assets/textures/nut_thrower_1_arm.png" id="2_15pjd"]
+[ext_resource type="Texture2D" uid="uid://0dr0w3ipm3il" path="res://assets/textures/nut_thrower_1_gun.png" id="3_4nb13"]
+
+[node name="NutThrower" type="Node2D" unique_id=1467840639]
+script = ExtResource("1_iamrx")
+
+[node name="Arm" type="Sprite2D" parent="." unique_id=1926750055]
+position = Vector2(28.370007, -15.59)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("2_15pjd")
+
+[node name="Gun" type="Sprite2D" parent="." unique_id=1649153651]
+position = Vector2(28.370007, -15.59)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("3_4nb13")
+
+[node name="ProjectileSpawn" type="Node2D" parent="." unique_id=1445694267]
+position = Vector2(55.370003, -22.589998)

@@ -1,4 +1,7 @@
+// using System.Numerics;
+using System.Numerics;
 using Godot;
+using Vector2 = Godot.Vector2;
 
 public partial class Projectiles : Node
 {
@@ -6,11 +9,11 @@ public partial class Projectiles : Node
         "res://src/scenes/projectile.tscn"
 	);
 
-	public Vector2 GetAimDirection(Player player)
+	public Vector2 GetAimDirection(Player asPlayer, Vector2 fromPosition)
 	{
 		var relativePosition =
-			player.GetGlobalMousePosition() -
-			player.GlobalPosition;
+			asPlayer.GetGlobalMousePosition() -
+			fromPosition;
 
 		return relativePosition.Normalized();
 	}
@@ -19,16 +22,15 @@ public partial class Projectiles : Node
 /// handels origin-position and velocity of player-projectile.
 /// </summary>
 /// <param name="asPlayer"> the player character node. </param>
-	public void Shoot(Player asPlayer)
+	public void Shoot(Player asPlayer, Vector2? position = null)
 	{
-		var direction = GetAimDirection(asPlayer);
-		GD.Print(direction);
+		position ??= asPlayer.GlobalPosition;
 
+		var direction = GetAimDirection(asPlayer, (Vector2)position);
 		var projectile = (Projectile)projectileScene.Instantiate();
-		projectile.GlobalPosition = asPlayer.GlobalPosition;
-		// "Shoot" was spelled "shoot" causing the aiming not to work
-		projectile.Shoot(direction);
+		projectile.GlobalPosition = (Vector2)position;
 
+		projectile.Shoot(direction);
 		AddChild(projectile);
 	}
 }

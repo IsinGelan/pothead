@@ -28,6 +28,11 @@ project/assembly_name="test godot"
 
 enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg", "res://addons/gut/plugin.cfg")
 
+[gdunit4]
+
+settings/test/test_discovery=true
+settings/test/test_lookup_folder="tests"
+
 [input]
 
 dash={

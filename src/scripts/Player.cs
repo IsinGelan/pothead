@@ -28,6 +28,9 @@ public partial class Player : CharacterBody2D
 	private Projectiles projectileScene;
 	private LevelManager levelManager;
 
+	// TODO: change to general weapon manager reference
+	private NutThrower nutThrower;
+
 	public int jumpsRemaining;
 
 
@@ -38,15 +41,9 @@ public partial class Player : CharacterBody2D
 	{
 		projectileScene = GetNode<Projectiles>("%Projectiles");
 		levelManager = GetNode<LevelManager>("%LevelManager");
+		nutThrower = GetNode<NutThrower>("NutThrower");
 
 		jumpsRemaining = maxJumps;
-
-
-		// Equivalent to:
-		// level_manager.register_player(self)
-		//
-		// Uncomment if you want to register the player automatically.
-		// levelManager.RegisterPlayer(this);
 	}
 
 
@@ -201,7 +198,7 @@ public partial class Player : CharacterBody2D
 
 /// <summary>
 /// moves the player character based on velocity when in air.
-/// </summary>
+/// </summary>	
 /// <param name="delta">delta-t.</param>
 	private void InAirMovement(float delta)
 	{
@@ -242,7 +239,7 @@ public partial class Player : CharacterBody2D
 /// </summary>
 	private void Shoot()
 	{
-		projectileScene.Shoot(this);
+		projectileScene.Shoot(this, nutThrower.projectileSpawn.GlobalPosition);
 	}
 
 
