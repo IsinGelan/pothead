@@ -22,7 +22,6 @@ public partial class Projectiles : Node
 	public void Shoot(Player asPlayer)
 	{
 		var direction = GetAimDirection(asPlayer);
-		GD.Print(direction);
 
 		var projectile = (Projectile)projectileScene.Instantiate();
 		projectile.GlobalPosition = asPlayer.GlobalPosition;

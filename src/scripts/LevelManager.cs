@@ -11,7 +11,7 @@ public partial class LevelManager : Node
 
 
 	// %Hud — requires a unique node named "Hud" in the scene.
-	[Export]
+	//[Export]
 	private Hud levelHud;
 
 	// $DeathTimer
@@ -33,7 +33,8 @@ public partial class LevelManager : Node
 
 
 		// If you don't want these as [Export] fields, you can instead use:
-		// levelHud = GetNode("Hud");
+		levelHud = GetNode<Hud>("%Hud");
+		GD.Print(levelHud);
 		// deathTimer = GetNode<Timer>("DeathTimer");
 
 		PlayerShowHp();

@@ -18,7 +18,6 @@ public partial class Bang : Sprite2D
 
 	public override void _Ready()
 	{
-		GD.Print($"Hi! @ {Position}");
 
 		FadeOut();
 	}
