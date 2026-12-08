@@ -4,7 +4,7 @@ public partial class GenericDamageSource : Area2D
 {
 
 	[Export]
-	public int hpDealt { get; set; } = 17;
+	public int hpDealt { get; set; } = 10;
 
 
 	private LevelManager _levelManager;

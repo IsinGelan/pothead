@@ -15,7 +15,7 @@ public partial class LevelManager : Node
 	private Hud levelHud;
 
 	// $DeathTimer
-	[Export]
+	//[Export]
 	private Timer deathTimer;
 
 
@@ -34,8 +34,8 @@ public partial class LevelManager : Node
 
 		// If you don't want these as [Export] fields, you can instead use:
 		levelHud = GetNode<Hud>("%Hud");
-		GD.Print(levelHud);
-		// deathTimer = GetNode<Timer>("DeathTimer");
+		deathTimer = GetNode<Timer>("DeathTimer");
+		deathTimer.Timeout += OnDeathTimerTimeout;
 
 		PlayerShowHp();
 	}
@@ -82,6 +82,7 @@ public partial class LevelManager : Node
 
 		// Assuming Hud is your own C# class with Die().
 		levelHud.Die(playerLives);
+		GD.Print(deathTimer);
 
 		deathTimer.Start();
 	}
@@ -91,23 +92,24 @@ public partial class LevelManager : Node
 /// </summary>
 	private void OnDeathTimerTimeout()
 	{
+		GD.Print("snfb");
 		// Falscher Funktionsname
 		PlayerRespawn();
 	}
 
 /// <summary>
-/// makes the payer respawn and relodes the scene.
+/// makes the payer respawn and relodes the scene. Need to discuss further!!!
 /// </summary>
 	public void PlayerRespawn()
 	{
 		GD.Print("YOU RESPAWNED +++");
 
-		GetTree().ReloadCurrentScene();
+		//GetTree().ReloadCurrentScene();
 
 		// myPlayer.ReloadCurrentScene();
 
-		PlayerShowHp();
 		playerHp = playerInitHp;
+		PlayerShowHp();
 	}
 
 }

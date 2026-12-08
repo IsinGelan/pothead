@@ -268,11 +268,18 @@ public partial class Player : CharacterBody2D
 /// makes player character uncrouch, changes hitbox and sprite.
 /// </summary>
 	private void Uncrouch()
-	{
-		Velocity = new Vector2(
-			Velocity.X,
-			Velocity.Y - 200
-		);
+	{ 
+		if (IsOnFloor())
+		{
+			Velocity = new Vector2(
+				Velocity.X,
+				Velocity.Y - 200
+			);
+		}
+		else
+		{
+			Velocity = Velocity;
+		}
 
 		GetNode<Node2D>("Sprite2D").Visible = true;
 		GetNode<Node2D>("cSprite2D").Visible = false;
