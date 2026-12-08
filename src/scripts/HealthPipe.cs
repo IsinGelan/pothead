@@ -7,7 +7,6 @@ public partial class HealthPipe : Node2D
 
 
 	private Sprite2D water;
-	private Node2D front;
 
 	private Vector2 waterSize;
 	private float sectionWidth;
@@ -17,8 +16,6 @@ public partial class HealthPipe : Node2D
 	public override void _Ready()
 	{
 		water = GetNode<Sprite2D>("Water");
-		front = GetNode<Node2D>("Front");
-
 
 		waterSize = water.Texture.GetSize();
 		sectionWidth = waterSize.X / WATER_SECTIONS;
